@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 	"log"
-	"tg_client/pkg/msg_handler"
-	"tg_client/pkg/tg_client"
+	"tg_client_by_gotd/pkg/msg_handler"
+	"tg_client_by_gotd/pkg/tg_client"
 	"time"
 
 	"github.com/gotd/td/telegram"

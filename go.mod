@@ -1,4 +1,4 @@
-module tg_client
+module tg_client_by_gotd
 
 go 1.24.3
 
