@@ -23,7 +23,7 @@ func NewMsgHandler(
 	focusChats []int64,
 ) *MsgHandlerImpl {
 	return &MsgHandlerImpl{
-		msgCache:      cache.New(10*time.Minute, 1*time.Minute),
+		msgCache:      cache.New(1*time.Minute, 1*time.Minute),
 		focusChats:    focusChats,
 		eventConsumer: eventConsumer,
 	}
