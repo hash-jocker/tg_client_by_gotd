@@ -17,6 +17,7 @@ var (
 
 func main() {
 	taskPublisher := func(msg msg_handler.SimpleMsg) {
+
 		log.Println("taskPublisher")
 	}
 	tgClient := tg_client.NewTgClient(
