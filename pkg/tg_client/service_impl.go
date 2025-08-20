@@ -18,17 +18,17 @@ import (
 )
 
 type TgClientImpl struct {
-	client         *telegram.Client
-	peerByUsername map[string]tg.InputPeerClass
-	jobRunner      func()
+	client    *telegram.Client
+	peerCache map[string]tg.InputPeerClass
+	jobRunner func()
 }
 
 func NewTgClient(
 	client *telegram.Client,
 ) *TgClientImpl {
 	return &TgClientImpl{
-		client:         client,
-		peerByUsername: make(map[string]tg.InputPeerClass),
+		client:    client,
+		peerCache: make(map[string]tg.InputPeerClass),
 	}
 }
 
@@ -101,7 +101,7 @@ func (c *TgClientImpl) SignInAndGetSelf(ctx context.Context, phone, code string,
 
 // 根据用户名获取输入Peer
 func (c *TgClientImpl) ResolvePeerFromUsername(ctx context.Context, username string) (tg.InputPeerClass, error) {
-	peer, ok := c.peerByUsername[username]
+	peer, ok := c.peerCache[username]
 	if ok {
 		return peer, nil
 	}
@@ -145,7 +145,7 @@ func (c *TgClientImpl) ResolvePeerFromUsername(ctx context.Context, username str
 	if result == nil {
 		return result, errors.New("failed to resolve to input peer")
 	}
-	c.peerByUsername[username] = result
+	c.peerCache[username] = result
 	return result, nil
 }
 
