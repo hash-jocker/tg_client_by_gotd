@@ -31,7 +31,7 @@ func main() {
 	taskConsumer := func() {
 		for {
 			log.Println("taskConsumer")
-			peer, err := tgClient.ResolvePeerFromUsername(context.Background(), "CHNNNZ")
+			peer, err := tgClient.ResolvePeerFromUsername(context.Background(), "")
 			if err != nil {
 				log.Printf("tgClient.ResolvePeerFromUsername error: %v", err)
 				return
