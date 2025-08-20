@@ -103,7 +103,6 @@ func (c *TgClientImpl) SignInAndGetSelf(ctx context.Context, phone, code string,
 func (c *TgClientImpl) ResolvePeerFromUsername(ctx context.Context, username string) (tg.InputPeerClass, error) {
 	peer, ok := c.peerByUsername[username]
 	if ok {
-		log.Printf("从缓存中获取到输入Peer: %v", peer)
 		return peer, nil
 	}
 	var result tg.InputPeerClass
@@ -147,7 +146,6 @@ func (c *TgClientImpl) ResolvePeerFromUsername(ctx context.Context, username str
 		return result, errors.New("failed to resolve to input peer")
 	}
 	c.peerByUsername[username] = result
-	log.Printf("缓存输入Peer: %v", c.peerByUsername)
 	return result, nil
 }
 

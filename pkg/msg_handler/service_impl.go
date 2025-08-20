@@ -2,7 +2,6 @@ package msg_handler
 
 import (
 	"context"
-	"fmt"
 	"log"
 	"slices"
 	"strconv"
@@ -78,29 +77,11 @@ func (h *MsgHandlerImpl) Handle(ctx context.Context, up tg.UpdatesClass) error {
 				m.ReplyToUser = originUserID
 			}
 		}
-
-		fmt.Printf(
-			"kind: %s, 发送者: %s, 聊天ID: %d, 聊天名: %s, 消息ID: %d, 发送者用户ID: %d, 回复消息ID: %d, 回复用户ID: %d, 时间: %s\n内容: %s\n",
-			typeByKind(m.Kind), m.SenderName, m.ChatID, m.ChatName,
-			m.MessageID, m.SenderUserID, m.ReplyToMsgID, m.ReplyToUser,
-			m.Time.Format("2006-01-02 15:04:05"), m.Content,
-		)
 		h.taskPublisher(*m)
 	}
 	return nil
 }
 
-func typeByKind(kind MsgKind) string {
-	switch kind {
-	case KindPrivate:
-		return "私聊"
-	case KindGroup:
-		return "群"
-	case KindChannel:
-		return "频道"
-	}
-	return "未知"
-}
 func (h *MsgHandlerImpl) fromUpdate(
 	upd tg.UpdateClass,
 	userNames map[int64]string,
