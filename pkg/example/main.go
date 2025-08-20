@@ -16,21 +16,24 @@ var (
 )
 
 func main() {
-	taskPublisher := func(msg msg_handler.SimpleMsg) {
+	//消息驱动任务
+	eventConsumer := func(msg msg_handler.SimpleMsg) {
 
-		log.Println("taskPublisher")
+		log.Println("eventConsumer")
 	}
 	tgClient := tg_client.NewTgClient(
 		telegram.NewClient(app_id, app_hash, telegram.Options{
-			UpdateHandler: msg_handler.NewMsgHandler(taskPublisher, nil),
+			UpdateHandler: msg_handler.NewMsgHandler(eventConsumer, nil),
 			SessionStorage: &telegram.FileSessionStorage{
 				Path: "./session.json",
 			},
 		}),
 	)
-	taskConsumer := func() {
+
+	//作业运行器
+	jobRunner := func() {
 		for {
-			log.Println("taskConsumer")
+			log.Println("jobRunner")
 			peer, err := tgClient.ResolvePeerFromUsername(context.Background(), "")
 			if err != nil {
 				log.Printf("tgClient.ResolvePeerFromUsername error: %v", err)
@@ -44,7 +47,7 @@ func main() {
 			time.Sleep(10 * time.Second)
 		}
 	}
-	tgClient.SetTaskConsumer(taskConsumer)
+	tgClient.SetJobRunner(jobRunner)
 	err := tgClient.Run()
 
 	if err != nil {

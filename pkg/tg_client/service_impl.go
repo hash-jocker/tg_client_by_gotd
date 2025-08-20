@@ -20,7 +20,7 @@ import (
 type TgClientImpl struct {
 	client         *telegram.Client
 	peerByUsername map[string]tg.InputPeerClass
-	TaskConsumer   func()
+	jobRunner      func()
 }
 
 func NewTgClient(
@@ -49,7 +49,7 @@ func (c *TgClientImpl) Run() error {
 			return err
 		}
 		log.Printf("登录成功, 用户ID: %d, 用户名: %s", user.ID, user.FirstName+" "+user.LastName)
-		c.TaskConsumer()
+		c.jobRunner()
 		select {}
 	})
 	if err != nil {
@@ -58,8 +58,8 @@ func (c *TgClientImpl) Run() error {
 	return nil
 }
 
-func (c *TgClientImpl) SetTaskConsumer(taskConsumer func()) {
-	c.TaskConsumer = taskConsumer
+func (c *TgClientImpl) SetJobRunner(jobRunner func()) {
+	c.jobRunner = jobRunner
 }
 
 // 发送登录验证码

@@ -14,18 +14,18 @@ import (
 
 type MsgHandlerImpl struct {
 	msgCache      *cache.Cache
-	taskPublisher func(msg SimpleMsg)
+	eventConsumer func(msg SimpleMsg)
 	focusChats    []int64
 }
 
 func NewMsgHandler(
-	taskPublisher func(msg SimpleMsg),
+	eventConsumer func(msg SimpleMsg),
 	focusChats []int64,
 ) *MsgHandlerImpl {
 	return &MsgHandlerImpl{
 		msgCache:      cache.New(10*time.Minute, 1*time.Minute),
 		focusChats:    focusChats,
-		taskPublisher: taskPublisher,
+		eventConsumer: eventConsumer,
 	}
 }
 
@@ -77,7 +77,7 @@ func (h *MsgHandlerImpl) Handle(ctx context.Context, up tg.UpdatesClass) error {
 				m.ReplyToUser = originUserID
 			}
 		}
-		h.taskPublisher(*m)
+		h.eventConsumer(*m)
 	}
 	return nil
 }
